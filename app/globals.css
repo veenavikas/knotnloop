@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors (Redesigned to Kavi Light Theme) */
+  --color-cream: #FFFFFF;
+  --color-sand: #F8F8FA;
+  --color-linen: #E5E5EB;
+  --color-clay: #71717A;
+  --color-bark: #27272A;
+  --color-espresso: #09090B;
+  --color-terracotta: #A554EF;
+  --color-sage: #7E9E7A;
+  --color-gold: #FE4A97;
+
+  /* Kavi Gradient Colors */
+  --color-kavi-purple: #A554EF;
+  --color-kavi-coral: #FA7A77;
+  --color-kavi-pink: #FE4A97;
+
+  /* Fonts */
+  --font-display: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-accent: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Border Radius */
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 32px rgba(107,79,58,0.08);
+  --shadow-hover: 0 12px 48px rgba(107,79,58,0.16);
+  --shadow-card: 0 2px 16px rgba(46,26,14,0.06);
+
+  /* Animations */
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2s ease-out infinite;
+
+  /* Keyframes */
+  @keyframes marquee {
+    0%   { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-12px); }
+  }
+  @keyframes pulse-ring {
+    0%   { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}
+
+/* ─── Base ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-bark);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography helpers ─── */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-accent  { font-family: var(--font-accent); }
+
+/* ─── Marquee pause on hover ─── */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Textile SVG texture overlay ─── */
+.texture-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236B4F3A' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ─── Nav underline animation ─── */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ─── WhatsApp pulse ─── */
+.whatsapp-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25D366;
+  animation: var(--animate-pulse-ring);
+  z-index: -1;
+}
+
+/* ─── Image placeholder gradient ─── */
+.img-placeholder {
+  background: linear-gradient(135deg, var(--color-sand) 0%, var(--color-linen) 100%);
+}
+
+/* ─── Kavi-inspired Gradient Utilities ─── */
+.bg-kavi-gradient {
+  background: linear-gradient(134deg, var(--color-kavi-purple) 0%, var(--color-kavi-coral) 50%, var(--color-kavi-pink) 100%);
+}
+
+.text-kavi-gradient {
+  background: linear-gradient(134deg, var(--color-kavi-purple) 0%, var(--color-kavi-coral) 50%, var(--color-kavi-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-kavi-glow {
+  background: radial-gradient(circle, rgba(165, 84, 239, 0.08) 0%, rgba(250, 122, 119, 0.04) 45%, transparent 70%);
+}
+
+.bg-kavi-glow-pink {
+  background: radial-gradient(circle, rgba(254, 74, 151, 0.06) 0%, transparent 70%);
+}
+
+.rounded-gradient-border {
+  position: relative;
+  background: var(--color-cream);
+  background-clip: padding-box;
+  border: 1px solid transparent;
+}
+
+.rounded-gradient-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  margin: -1px;
+  border-radius: inherit;
+  background: linear-gradient(134deg, var(--color-kavi-purple) 0%, var(--color-kavi-coral) 50%, var(--color-kavi-pink) 100%);
+  pointer-events: none;
+}
+
